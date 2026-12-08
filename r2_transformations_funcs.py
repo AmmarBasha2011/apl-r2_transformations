@@ -1,0 +1,153 @@
+"""مولّد تلقائياً — مكتبة r2_transformations لـ APL.
+
+مكتبة transformations للغة APL.
+
+كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية transformations، وتُرجم كل اسم إلى مسار
+Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
+"""
+
+import re
+
+R2_TRANSFORMATIONS_FUNCS = {
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست": "transformations.transformations_test.TransformationsTest",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_اكسيس_انجل_إلى_كوات_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_axis_angle_to_quat_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_اكسيس_انجل_إلى_كوات_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_axis_angle_to_quat_special1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_اكسيس_انجل_إلى_كوات_سبيسيال_2": "transformations.transformations_test.TransformationsTest.test_axis_angle_to_quat_special2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_اكسيس_انجل_إلى_كوات_سبيسيال_3": "transformations.transformations_test.TransformationsTest.test_axis_angle_to_quat_special3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_اكسيس_انجل_إلى_كوات_سبيسيال_4": "transformations.transformations_test.TransformationsTest.test_axis_angle_to_quat_special4",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_اكسيس_انجل_إلى_كوات_عشوائي": "transformations.transformations_test.TransformationsTest.test_axis_angle_to_quat_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_بوس_رمات_إلى_همات_باتش": "transformations.transformations_test.TransformationsTest.test_pos_rmat_to_hmat_batch",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_بوس_كوات_إلى_همات_اند_ينفيرس_0": "transformations.transformations_test.TransformationsTest.test_pos_quat_to_hmat_and_inverse0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_بوس_كوات_إلى_همات_اند_ينفيرس_1": "transformations.transformations_test.TransformationsTest.test_pos_quat_to_hmat_and_inverse1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_بوس_كوات_إلى_همات_اند_ينفيرس_2": "transformations.transformations_test.TransformationsTest.test_pos_quat_to_hmat_and_inverse2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_اكسيس_انجل_كونفيرسيون_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_rmat_axis_angle_conversion_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_اكسيس_انجل_كونفيرسيون_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_rmat_axis_angle_conversion_special1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_اكسيس_انجل_كونفيرسيون_سبيسيال_2": "transformations.transformations_test.TransformationsTest.test_rmat_axis_angle_conversion_special2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_اكسيس_انجل_كونفيرسيون_سبيسيال_3": "transformations.transformations_test.TransformationsTest.test_rmat_axis_angle_conversion_special3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_اكسيس_انجل_كونفيرسيون_سبيسيال_4": "transformations.transformations_test.TransformationsTest.test_rmat_axis_angle_conversion_special4",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_اكسيس_انجل_كونفيرسيون_سبيسيال_5": "transformations.transformations_test.TransformationsTest.test_rmat_axis_angle_conversion_special5",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_روت_6_كونفيرسيون_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_rmat_rot6_conversion_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_روت_6_كونفيرسيون_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_rmat_rot6_conversion_special1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_روت_6_كونفيرسيون_سبيسيال_2": "transformations.transformations_test.TransformationsTest.test_rmat_rot6_conversion_special2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_روت_6_كونفيرسيون_سبيسيال_3": "transformations.transformations_test.TransformationsTest.test_rmat_rot6_conversion_special3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_روت_6_كونفيرسيون_سبيسيال_4": "transformations.transformations_test.TransformationsTest.test_rmat_rot6_conversion_special4",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_روت_6_كونفيرسيون_سبيسيال_5": "transformations.transformations_test.TransformationsTest.test_rmat_rot6_conversion_special5",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_رمات_روت_6_كونفيرسيون_عشوائي": "transformations.transformations_test.TransformationsTest.test_rmat_rot6_conversion_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_روت_6_إلى_رمات_0": "transformations.transformations_test.TransformationsTest.test_rot6_to_rmat0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_روت_6_إلى_رمات_1": "transformations.transformations_test.TransformationsTest.test_rot6_to_rmat1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_روت_6_إلى_رمات_2": "transformations.transformations_test.TransformationsTest.test_rot6_to_rmat2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_روت_6_إلى_رمات_3": "transformations.transformations_test.TransformationsTest.test_rot6_to_rmat3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_روت_6_إلى_رمات_4": "transformations.transformations_test.TransformationsTest.test_rot6_to_rmat4",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_روت_6_إلى_رمات_5": "transformations.transformations_test.TransformationsTest.test_rot6_to_rmat5",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_روت_6_إلى_رمات_6": "transformations.transformations_test.TransformationsTest.test_rot6_to_rmat6",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_سي_3_ينتيجراتيون_0": "transformations.transformations_test.TransformationsTest.test_se3_integration0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_سي_3_ينتيجراتيون_1": "transformations.transformations_test.TransformationsTest.test_se3_integration1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_سي_3_ينتيجراتيون_2": "transformations.transformations_test.TransformationsTest.test_se3_integration2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_فورك_ترانسفورم_2_د_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_force_transform_2d_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_فورك_ترانسفورم_2_د_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_force_transform_2d_special1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_فورك_ترانسفورم_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_force_transform_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_فورك_ترانسفورم_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_force_transform_special1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_فيلوسيتي_ترانسفورم_2_د_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_velocity_transform_2d_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_فيلوسيتي_ترانسفورم_2_د_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_velocity_transform_2d_special1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_فيلوسيتي_ترانسفورم_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_velocity_transform_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_فيلوسيتي_ترانسفورم_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_velocity_transform_special1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كروس_ضرب_0": "transformations.transformations_test.TransformationsTest.test_cross_product0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كروس_ضرب_1": "transformations.transformations_test.TransformationsTest.test_cross_product1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_إلى_اكسيس_انجل_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_quat_to_axis_angle_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_إلى_اكسيس_انجل_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_quat_to_axis_angle_special1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_إلى_اكسيس_انجل_سبيسيال_2": "transformations.transformations_test.TransformationsTest.test_quat_to_axis_angle_special2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_إلى_اكسيس_انجل_سبيسيال_3": "transformations.transformations_test.TransformationsTest.test_quat_to_axis_angle_special3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_إلى_اكسيس_انجل_سبيسيال_4": "transformations.transformations_test.TransformationsTest.test_quat_to_axis_angle_special4",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_إلى_اكسيس_انجل_عشوائي": "transformations.transformations_test.TransformationsTest.test_quat_to_axis_angle_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_إلى_مات_0": "transformations.transformations_test.TransformationsTest.test_quat_to_mat0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_إلى_مات_1": "transformations.transformations_test.TransformationsTest.test_quat_to_mat1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_إلى_مات_2": "transformations.transformations_test.TransformationsTest.test_quat_to_mat2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_انجل_0": "transformations.transformations_test.TransformationsTest.test_quat_angle0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_انجل_1": "transformations.transformations_test.TransformationsTest.test_quat_angle1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_انجل_2": "transformations.transformations_test.TransformationsTest.test_quat_angle2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_انجل_3": "transformations.transformations_test.TransformationsTest.test_quat_angle3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_انجل_4": "transformations.transformations_test.TransformationsTest.test_quat_angle4",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_انجل_5": "transformations.transformations_test.TransformationsTest.test_quat_angle5",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_انجل_6": "transformations.transformations_test.TransformationsTest.test_quat_angle6",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_بيتوين_فيكتورس_باراليل": "transformations.transformations_test.TransformationsTest.test_quat_between_vectors_parallel",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_بيتوين_فيكتورس_عشوائي": "transformations.transformations_test.TransformationsTest.test_quat_between_vectors_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_بيتوين_فيكتورس_ينفيرس": "transformations.transformations_test.TransformationsTest.test_quat_between_vectors_inverse",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديست_ديتيرمينيستيك_0": "transformations.transformations_test.TransformationsTest.test_quat_dist_deterministic0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديست_ديتيرمينيستيك_1": "transformations.transformations_test.TransformationsTest.test_quat_dist_deterministic1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديست_ديتيرمينيستيك_2": "transformations.transformations_test.TransformationsTest.test_quat_dist_deterministic2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديست_ديتيرمينيستيك_3": "transformations.transformations_test.TransformationsTest.test_quat_dist_deterministic3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديست_عشوائي": "transformations.transformations_test.TransformationsTest.test_quat_dist_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديست_عشوائي_باتشيد": "transformations.transformations_test.TransformationsTest.test_quat_dist_random_batched",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديف_اكتيف_عشوائي": "transformations.transformations_test.TransformationsTest.test_quat_diff_active_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديف_اكتيف_عشوائي_باتشيد": "transformations.transformations_test.TransformationsTest.test_quat_diff_active_random_batched",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديف_باسيف_عشوائي": "transformations.transformations_test.TransformationsTest.test_quat_diff_passive_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ديف_باسيف_عشوائي_باتشيد": "transformations.transformations_test.TransformationsTest.test_quat_diff_passive_random_batched",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_سجل_اند_يكسب_عشوائي": "transformations.transformations_test.TransformationsTest.test_quat_log_and_exp_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_سجل_اند_يكسب_عشوائي_باتشيد": "transformations.transformations_test.TransformationsTest.test_quat_log_and_exp_random_batched",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_سليرب_عشوائي": "transformations.transformations_test.TransformationsTest.test_quat_slerp_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ليدينج_بوسيتيف_0": "transformations.transformations_test.TransformationsTest.test_quat_leading_positive0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ليدينج_بوسيتيف_1": "transformations.transformations_test.TransformationsTest.test_quat_leading_positive1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ليدينج_بوسيتيف_2": "transformations.transformations_test.TransformationsTest.test_quat_leading_positive2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ليدينج_بوسيتيف_3": "transformations.transformations_test.TransformationsTest.test_quat_leading_positive3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ليدينج_بوسيتيف_4": "transformations.transformations_test.TransformationsTest.test_quat_leading_positive4",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_مول_فس_مات_مول_عشوائي": "transformations.transformations_test.TransformationsTest.test_quat_mul_vs_mat_mul_random",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_مول_فس_مات_مول_عشوائي_باتشيد": "transformations.transformations_test.TransformationsTest.test_quat_mul_vs_mat_mul_random_batched",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_كوات_ينتيجراتيون": "transformations.transformations_test.TransformationsTest.test_quat_integration",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_همات_تويست_كونفيرسيون_0": "transformations.transformations_test.TransformationsTest.test_hmat_twist_conversion0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_همات_تويست_كونفيرسيون_1": "transformations.transformations_test.TransformationsTest.test_hmat_twist_conversion1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_همات_تويست_كونفيرسيون_2": "transformations.transformations_test.TransformationsTest.test_hmat_twist_conversion2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_همات_تويست_كونفيرسيون_3": "transformations.transformations_test.TransformationsTest.test_hmat_twist_conversion3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_همات_تويست_كونفيرسيون_فروم_كوات_0": "transformations.transformations_test.TransformationsTest.test_hmat_twist_conversion_from_quat0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_همات_تويست_كونفيرسيون_فروم_كوات_1": "transformations.transformations_test.TransformationsTest.test_hmat_twist_conversion_from_quat1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_همات_تويست_كونفيرسيون_فروم_كوات_2": "transformations.transformations_test.TransformationsTest.test_hmat_twist_conversion_from_quat2",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_همات_تويست_كونفيرسيون_فروم_كوات_3": "transformations.transformations_test.TransformationsTest.test_hmat_twist_conversion_from_quat3",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_همات_تويست_كونفيرسيون_فروم_كوات_4": "transformations.transformations_test.TransformationsTest.test_hmat_twist_conversion_from_quat4",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_هوموجينياوس_كونفيرسيون_2_د_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_homogeneous_conversion_2d_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_هوموجينياوس_كونفيرسيون_2_د_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_homogeneous_conversion_2d_special1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_هوموجينياوس_ماتريكس_كونستروكتيون_0": "transformations.transformations_test.TransformationsTest.test_homogeneous_matrix_construction0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_هوموجينياوس_ماتريكس_كونستروكتيون_1": "transformations.transformations_test.TransformationsTest.test_homogeneous_matrix_construction1",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_يولير_إلى_رمات_سبيسيال_0": "transformations.transformations_test.TransformationsTest.test_euler_to_rmat_special0",
+    "ترانسفورماتيونس_ترانسفورماتيونس_تيست_ترانسفورماتيونس_تيست_تيست_يولير_إلى_رمات_سبيسيال_1": "transformations.transformations_test.TransformationsTest.test_euler_to_rmat_special1",
+}
+
+R2_TRANSFORMATIONS_CONSTS = {
+    "ترانسفورماتيونس_ترانسفورماتيونس_HAVE_NUMPY_كواتيرنيون": "transformations.transformations.HAVE_NUMPY_QUATERNION",
+}
+
+IMPORT_MODULES = ['transformations', 'transformations.transformations', 'transformations.transformations_test']
+IMPORT_CHECK = r"(?<![\w.])(?:transformations)\."
+IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
+
+R2_TRANSFORMATIONS_HELP = [
+    "# r2_transformations - مكتبة transformations للغة APL",
+]
+
+_R2_TRANSFORMATIONS_TOKEN = re.compile(
+    r"(?P<dot>\.)?"
+    r"(?P<word>(?!\d)[\w\u064B-\u065F\u0670]+)"
+    r"(?P<open>\s*\()?"
+)
+
+USER_NAMES = set()
+
+
+def _r2_transformations_replace(match):
+    dot = match.group("dot")
+    word = match.group("word")
+    open_paren = match.group("open")
+    if word in USER_NAMES:
+        return match.group(0)
+    if dot:
+        return match.group(0)
+    if word in R2_TRANSFORMATIONS_CONSTS:
+        return R2_TRANSFORMATIONS_CONSTS[word]
+    if word in R2_TRANSFORMATIONS_FUNCS:
+        return R2_TRANSFORMATIONS_FUNCS[word] + (open_paren or "")
+    return match.group(0)
+
+
+def R2_TRANSFORMATIONS_SUBSTITUTE(text):
+    """يترجم كلمات المكتبة في نص واحد ويُرجع المترجم."""
+    if not text:
+        return text
+    return _R2_TRANSFORMATIONS_TOKEN.sub(_r2_transformations_replace, text)
